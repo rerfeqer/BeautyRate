@@ -31,12 +31,14 @@
             label1 = new Label();
             label2 = new Label();
             groupBox1 = new GroupBox();
-            label4 = new Label();
+            panel1 = new Panel();
             txtAdminPassword = new TextBox();
+            label4 = new Label();
             btnLoginAdmin = new Button();
             label3 = new Label();
             btnLoginUser = new Button();
             groupBox1.SuspendLayout();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -62,58 +64,70 @@
             // 
             // groupBox1
             // 
-            groupBox1.BackColor = Color.White;
+            groupBox1.BackColor = Color.FromArgb(224, 224, 224);
+            groupBox1.Controls.Add(panel1);
             groupBox1.Controls.Add(label4);
-            groupBox1.Controls.Add(txtAdminPassword);
             groupBox1.Controls.Add(btnLoginAdmin);
             groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(btnLoginUser);
             groupBox1.Location = new Point(150, 140);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(400, 260);
+            groupBox1.Size = new Size(400, 289);
             groupBox1.TabIndex = 2;
             groupBox1.TabStop = false;
             groupBox1.Text = "Вход";
             // 
+            // panel1
+            // 
+            panel1.BackColor = Color.FromArgb(255, 192, 255);
+            panel1.Controls.Add(txtAdminPassword);
+            panel1.Location = new Point(50, 169);
+            panel1.Name = "panel1";
+            panel1.Padding = new Padding(3);
+            panel1.Size = new Size(300, 32);
+            panel1.TabIndex = 6;
+            // 
+            // txtAdminPassword
+            // 
+            txtAdminPassword.Location = new Point(0, 0);
+            txtAdminPassword.Name = "txtAdminPassword";
+            txtAdminPassword.Size = new Size(300, 27);
+            txtAdminPassword.TabIndex = 4;
+            txtAdminPassword.UseSystemPasswordChar = true;
+            // 
             // label4
             // 
             label4.ForeColor = Color.Gray;
-            label4.Location = new Point(50, 93);
+            label4.Location = new Point(50, 114);
             label4.Name = "label4";
             label4.Size = new Size(300, 20);
             label4.TabIndex = 5;
             label4.Text = "—— ИЛИ ——";
             label4.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // txtAdminPassword
-            // 
-            txtAdminPassword.Location = new Point(50, 168);
-            txtAdminPassword.Name = "txtAdminPassword";
-            txtAdminPassword.Size = new Size(300, 27);
-            txtAdminPassword.TabIndex = 4;
-            txtAdminPassword.UseSystemPasswordChar = true;
-            // 
             // btnLoginAdmin
             // 
             btnLoginAdmin.BackColor = Color.Silver;
             btnLoginAdmin.FlatAppearance.BorderSize = 0;
             btnLoginAdmin.FlatStyle = FlatStyle.Flat;
-            btnLoginAdmin.Location = new Point(50, 201);
+            btnLoginAdmin.Location = new Point(50, 207);
             btnLoginAdmin.Name = "btnLoginAdmin";
             btnLoginAdmin.Size = new Size(300, 40);
             btnLoginAdmin.TabIndex = 3;
             btnLoginAdmin.Text = "Войти как администратор";
             btnLoginAdmin.UseVisualStyleBackColor = false;
+            btnLoginAdmin.Click += btnLoginAdmin_Click;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            label3.Location = new Point(6, 145);
+            label3.Location = new Point(6, 146);
             label3.Name = "label3";
             label3.Size = new Size(185, 20);
             label3.TabIndex = 1;
             label3.Text = "Пароль администратора:";
+            label3.Click += label3_Click;
             // 
             // btnLoginUser
             // 
@@ -127,6 +141,7 @@
             btnLoginUser.TabIndex = 0;
             btnLoginUser.Text = "Войти как пользователь";
             btnLoginUser.UseVisualStyleBackColor = false;
+            btnLoginUser.Click += btnLoginUser_Click;
             // 
             // LoginForm
             // 
@@ -143,6 +158,8 @@
             Text = "BeautyRate - Вход";
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -157,5 +174,6 @@
         private Button btnLoginAdmin;
         private TextBox txtAdminPassword;
         private Label label4;
+        private Panel panel1;
     }
 }
