@@ -63,3 +63,4 @@ namespace BeautyRate
         }
     }
 }
+//конец кода
